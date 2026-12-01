@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe6">
+  <meta name="description" content="Check CPython launch copy against release evidence on GenLayer Studionet.">
+  <title>ReleaseLens | Check release claims</title>
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="#"> <span class="brand-mark" aria-hidden="true"></span>ReleaseLens</a>
+      <nav aria-label="Workspace"><a href="#examples">Examples</a><a href="#review">New review</a></nav>
+      <button id="wallet" class="button quiet">Connect wallet</button>
+    </div>
+  </header>
+  <main class="frame">
+    <header class="hero">
+      <div><p class="eyebrow">CPython 3.13</p><h1>Check the release claim.</h1>
+      <p>Find out whether announcement copy preserves the build options and defaults in the official release notes.</p></div>
+      <div class="network"><span class="eyebrow">Intelligent Contract</span><p id="network">GenLayer Studionet</p></div>
+    </header>
+    <p id="message" role="status" class="message" hidden></p>
+    <div id="pending" class="pending" hidden><a id="tx-link" target="_blank" rel="noreferrer">Open transaction</a><button class="button quiet" id="check-status">Check status</button></div>
+    <section class="section" id="examples" aria-labelledby="example-heading">
+      <div class="section-head"><h2 id="example-heading">Release examples</h2><div id="example-buttons" class="switcher"></div></div>
+      <div class="review-grid">
+        <article class="panel" id="result" aria-live="polite"><p>Choose a completed review.</p></article>
+        <aside class="panel source" id="source"><h3>Release evidence</h3><p>Source details appear with the selected review.</p></aside>
+      </div>
+    </section>
+    <section class="section review-grid" id="review" aria-label="New review and registry">
+      <form class="panel" id="claim-form">
+        <h2>New review</h2>
+        <label for="topic">Release topic</label>
+        <select id="topic" required><option value="free-threading">Free-threaded CPython 3.13</option><option value="jit">Experimental JIT</option></select>
+        <label for="claim">Announcement claim</label>
+        <input id="claim" required minlength="12" maxlength="520" placeholder="Write one statement to check">
+        <p class="small">Claims are public and writes use Studionet test GEN.</p>
+        <button type="submit" class="button primary" data-write>Review claim</button>
+      </form>
+      <div class="panel">
+        <h2>Recent on-chain reviews</h2>
+        <button class="button quiet" id="refresh">Load finalized reviews</button>
+        <div id="registry" class="registry"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="frame footer"><span>ReleaseLens · CPython 3.13</span><a href="https://docs.python.org/3.13/whatsnew/3.13.html" target="_blank" rel="noreferrer">Official release notes</a></footer>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
