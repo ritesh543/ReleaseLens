@@ -5,43 +5,72 @@ import { createClient, isSuccessful } from 'genlayer-js'
 import { studionet } from 'genlayer-js/chains'
 import { canonical, digest, verifyDigest } from '../src/integrity.js'
 import { read } from '../src/chain.js'
-import { name, sourceFile } from './demo-plan.mjs'
+import { deployment } from '../src/deployment.js'
 
-const report = JSON.parse(readFileSync(new URL('../verification/studionet.json', import.meta.url)))
-const client = createClient({ chain: studionet })
-const address = report.contract_address
-const localCode = readFileSync(new URL('../contracts/' + sourceFile, import.meta.url))
+const address = deployment.address
 const sha = data => createHash('sha256').update(data).digest('hex')
+const client = createClient({ chain: studionet })
 let deployed = await client.getContractCode(address)
 if (typeof deployed === 'string') {
-  if (deployed.startsWith('0x')) deployed = Buffer.from(deployed.slice(2), 'hex')
-  else if (deployed.startsWith('#')) deployed = Buffer.from(deployed)
-  else deployed = Buffer.from(deployed, 'base64')
+  deployed = deployed.startsWith('0x') ? Buffer.from(deployed.slice(2), 'hex')
+    : deployed.startsWith('#') ? Buffer.from(deployed) : Buffer.from(deployed, 'base64')
 }
-assert.equal(sha(deployed), sha(localCode))
-assert.equal(sha(deployed), report.source_sha256)
-assert.equal((await read(address, 'get_info')).name, name)
+const source = readFileSync(new URL('../contracts/release_lens_v2.py', import.meta.url))
+assert.equal(sha(deployed), sha(source), 'Studionet contract source fingerprint')
 
-for (const brief of report.briefs) {
-  const actual = await read(address, 'get_brief', brief.id)
-  assert.equal(canonical(actual), canonical(brief))
-}
-for (const review of report.reviews) {
-  const actual = await verifyDigest(await read(address, 'get_review', review.id))
-  assert.equal(canonical(actual), canonical(review))
-  if (review.evidence) assert.equal(await digest(actual.evidence), actual.evidence_sha256)
-  if (review.brief_id) {
-    const brief = report.briefs.find(candidate => candidate.id === review.brief_id)
-    assert.equal(await digest(brief), actual.brief_sha256)
-    assert.equal(await digest(actual.text), actual.text_sha256)
+const report = JSON.parse(readFileSync(new URL('../verification/studionet-v2.json', import.meta.url)))
+assert.equal(report.address, address)
+assert.equal(report.source_sha256, sha(deployed))
+const info = await read(address, 'get_info')
+assert.equal(info.policy, 'releaselens/release-gate/2')
+const sources = await read(address, 'get_sources')
+const docs = new Map()
+async function pinnedDoc(src) {
+  if (!docs.has(src.raw_url)) {
+    const response = await fetch(src.raw_url)
+    assert.equal(response.status, 200)
+    const bytes = Buffer.from(await response.arrayBuffer())
+    assert.equal(sha(bytes), src.document_sha256)
+    docs.set(src.raw_url, bytes.toString('utf8'))
   }
-  console.log(actual.verdict, actual.id)
+  return docs.get(src.raw_url)
 }
-for (const [label, tx] of Object.entries(report.transactions)) {
-  const receipt = await client.getTransaction({ hash: tx.hash })
+for (const topics of Object.values(sources)) {
+  for (const src of Object.values(topics)) await pinnedDoc(src)
+}
+const header = await read(address, 'get_release', deployment.releaseId)
+assert.deepEqual(header, report.release)
+for (const recorded of report.revisions) {
+  const current = await read(address, 'get_revision', header.id, recorded.number)
+  assert.deepEqual(current, recorded)
+  assert.equal(await digest({ policy: info.policy, release_id: header.id,
+    revision: current.number, version: header.version, claims: current.claims }), current.digest)
+  for (const [i, finding] of current.findings.entries()) {
+    if (!finding) continue
+    await verifyDigest(finding)
+    assert.equal(finding.claim_index, i)
+    assert.equal(finding.revision_digest, current.digest)
+    assert.equal(canonical(finding.source), canonical(sources[header.version][current.claims[i].section]))
+    const { start_line, end_line } = finding.source
+    const excerpt = (await pinnedDoc(finding.source)).split(/\r?\n/).slice(start_line - 1, end_line).join('\n')
+    assert.equal(excerpt, finding.excerpt)
+    assert.equal(sha(excerpt), finding.excerpt_sha256)
+    if (finding.quote) assert.ok(excerpt.replace(/\s+/g, ' ').includes(finding.quote))
+  }
+  if (current.approval) {
+    await verifyDigest(current.approval)
+    assert.equal(current.approval.reviewer, header.reviewer)
+    assert.equal(current.approval.revision_digest, current.digest)
+    assert.deepEqual(current.approval.finding_digests, current.findings.map(item => item.digest))
+  }
+  console.log(`Revision ${current.number}: ${current.status}`)
+}
+
+for (const [name, expected] of Object.entries(report.transactions)) {
+  const receipt = await client.getTransaction({ hash: expected.hash })
   assert.equal(receipt.statusName, 'FINALIZED')
-  assert.ok(isSuccessful(receipt), label)
+  assert.equal(isSuccessful(receipt), expected.success, name)
   assert.equal((receipt.to_address || receipt.recipient).toLowerCase(), address.toLowerCase())
-  console.log('FINALIZED', label, tx.hash)
+  console.log('FINALIZED', name, expected.hash, expected.success ? 'success' : 'expected rejection')
 }
-console.log('Deployed source matches SHA-256', sha(deployed))
+console.log('Deployed source, upstream source pins and recorded revisions verified.', sha(deployed))

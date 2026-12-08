@@ -21,7 +21,7 @@ export async function read(address, functionName, ...args) {
 }
 
 export function getProvider() {
-  if (!globalThis.ethereum?.request) throw new Error('Open StepScope in a browser with an EIP-1193 wallet such as MetaMask.')
+  if (!globalThis.ethereum?.request) throw new Error('Open ReleaseLens in a browser with an EIP-1193 wallet such as MetaMask.')
   return globalThis.ethereum
 }
 

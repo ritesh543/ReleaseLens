@@ -1,41 +1,44 @@
 # ReleaseLens
 
-ReleaseLens reviews CPython 3.13 announcement copy against selected facts from the official release notes. A GenLayer Intelligent Contract gives independent validators the same draft and evidence, records their normalized verdict, and links it to the exact inputs.
+ReleaseLens is an editorial approval gate for software announcements. It checks the claims in a versioned release draft against official, content-pinned documentation and requires reviewer sign-off on the exact verified revision.
 
-## Open the packaged app
+**Studionet:** [contract in Explorer](https://explorer-studio.genlayer.com/address/0xF5c0DB561De0b60C2DaAfD60Ccd7F7fEb45F77E3) · [GenLayer Studio](https://studio.genlayer.com/contracts?import-contract=0xF5c0DB561De0b60C2DaAfD60Ccd7F7fEb45F77E3) · [deployment proof and walkthrough](docs/RELEASE-GATE.md)
+
+## Open the app
+
+[Live ReleaseLens workspace](https://ritesh543.github.io/ReleaseLens/). To run the same build locally:
 
 ```sh
 python3 -m http.server 8080 --directory dist
 ```
 
-Open [localhost:8080](http://localhost:8080). The bundled examples load without a wallet. Compare **Overstated draft** and **Corrected draft**. The first confuses experimental free threading with standard build behavior. The second preserves that distinction. **Verify on Studionet** checks the selected record and evidence fingerprint against finalized chain state. **Export review** saves the record as JSON.
+Open [localhost:8080](http://localhost:8080). The demo reads finalized records without a wallet. Compare revisions in the release workspace, inspect a cited excerpt and export the decision as an audit JSON file. To create a release or write a transaction through the app, connect an EIP-1193 wallet with Studionet test GEN. Studio can also test the contract with its built-in test account.
 
-Choose **New review**, select a release topic and enter a claim to check your own draft. A compatible EIP-1193 wallet and StudioNet test GEN are required for writes. The contract accepts 12 to 520 UTF-8 bytes on a single line. Expect **Supported**, **Contradicted**, or **Undocumented**.
+## Editorial workflow
 
-## Scope
+1. **Create a release** against a supported upstream version; optionally assign a separate reviewer address.
+2. **Submit a revision** with two to six material claims. Each references an official topic supported for that upstream version.
+3. **Verify each claim.** The GenLayer leader and agreeing validators retrieve the version-pinned source independently, verify its SHA-256 and judge the claim against the selected excerpt. Contradicted or undocumented claims block approval. Fetch failures, hash mismatches, invalid citations and lack of consensus never grant approval.
+4. **Approve the exact revision.** The assigned reviewer can approve only after every claim is supported. A new revision starts over and does not inherit findings or approval. Previous revisions remain publicly inspectable.
 
-The two topics are CPython 3.13 free threading and the experimental JIT. Facts are paraphrased and pinned in [the contract](contracts/release_lens.py). The app uses those facts as its evidence for each verdict. Claims tied to later versions, other distributions, or quantitative benchmarks can require additional evidence. [Free-threading notes](https://docs.python.org/3.13/whatsnew/3.13.html#free-threaded-cpython) · [Experimental JIT notes](https://docs.python.org/3.13/whatsnew/3.13.html#an-experimental-just-in-time-jit-compiler)
-
-An identical draft from the same wallet and topic returns its existing review ID. The contract rejects malformed model output and requires validators to match the normalized decision. Submitted claims and verdicts are public.
+Supported inputs are CPython 3.13.0 and 3.14.0, with official docs for free threading, JIT, template strings and multiple interpreters, depending on the selected version. Pins are under the official `python/cpython` repository, not assertions embedded in the contract. This is an editorial sign-off record, not an automatic publisher, and does not check assertions outside the selected excerpts. Drafts are public; never submit confidential copy.
 
 ## Develop and verify
 
-Use Node 22.12 or later. For the Python tests, use Python 3.12.
+Use Node 22.12+ and Python 3.12.
 
 ```sh
 npm ci
 npm test
-npm run dev
 npm run build
+npm run dev
 npm run verify:live
 
 python3.12 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest tests -q
-genvm-lint check contracts/release_lens.py
+genvm-lint check contracts/release_lens_v2.py
 ```
 
-For deployment, receipts and replay, see [Studionet](docs/STUDIONET.md). For contribution copy, see [PORTAL.md](docs/PORTAL.md). The static build uses relative asset paths so it can run under a GitHub Pages repository path.
-
-The project code uses the MIT license. Inter and Space Grotesk use SIL OFL 1.1. Their font license files are in [public/licenses](public/licenses).
+[Original V1 deployment](docs/STUDIONET.md) is retained for review history. The app links to the V1 workspace at `legacy.html`. The project code is MIT-licensed; bundled Inter and Space Grotesk fonts are SIL OFL 1.1 (see `public/licenses`). Pinned CPython source documents and any excerpts are from the upstream project under its [license](https://docs.python.org/3/license.html).

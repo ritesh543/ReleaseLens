@@ -4,51 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4efe6">
-  <meta name="description" content="Check CPython launch copy against release evidence on GenLayer Studionet.">
-  <title>ReleaseLens | Check release claims</title>
-  <script type="module" crossorigin src="./assets/index-jRqycnMs.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-I5PDDJQG.css">
+  <meta name="description" content="ReleaseLens turns official release notes into a revision-bound editorial approval gate.">
+  <title>ReleaseLens · Release approval gate</title>
+  <script type="module" crossorigin src="./assets/main-2hvJ0_xr.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/chain-BGSLBFxO.js">
+  <link rel="stylesheet" crossorigin href="./assets/chain-I5PDDJQG.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-BIDdvM30.css">
 </head>
 <body>
-  <header class="top">
-    <div class="frame top-inner">
-      <a class="brand" href="#"> <span class="brand-mark" aria-hidden="true"></span>ReleaseLens</a>
-      <nav aria-label="Workspace"><a href="#examples">Examples</a><a href="#review">New review</a></nav>
-      <button id="wallet" class="button quiet">Connect wallet</button>
-    </div>
-  </header>
+  <header class="top"><div class="frame top-inner">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>ReleaseLens</a>
+    <nav aria-label="Workspace"><a href="#workspace">Workspace</a><a href="#sources">Sources</a></nav>
+    <button class="button quiet" id="wallet">Connect wallet</button>
+  </div></header>
   <main class="frame">
     <header class="hero">
-      <div><p class="eyebrow">CPython 3.13</p><h1>Check the release claim.</h1>
-      <p>Find out whether announcement copy preserves the build options and defaults in the official release notes.</p></div>
-      <div class="network"><span class="eyebrow">Intelligent Contract</span><p id="network">GenLayer Studionet</p></div>
+      <div><p class="eyebrow">Editorial infrastructure · V2</p><h1>Approve the release,<br>not just the claim.</h1>
+      <p>Review launch copy against official, version-pinned CPython notes. Sign off on an exact revision only after its evidence checks pass.</p></div>
+      <div class="network"><span class="eyebrow">Network</span><p>GenLayer Studionet</p><p id="contract-link"></p></div>
     </header>
-    <p id="message" role="status" class="message" hidden></p>
-    <div id="pending" class="pending" hidden><a id="tx-link" target="_blank" rel="noreferrer">Open transaction</a><button class="button quiet" id="check-status">Check status</button></div>
-    <section class="section" id="examples" aria-labelledby="example-heading">
-      <div class="section-head"><h2 id="example-heading">Release examples</h2><div id="example-buttons" class="switcher"></div></div>
-      <div class="review-grid">
-        <article class="panel" id="result" aria-live="polite"><p>Choose a completed review.</p></article>
-        <aside class="panel source" id="source"><h3>Release evidence</h3><p>Source details appear with the selected review.</p></aside>
+    <ol class="steps" aria-label="Release workflow"><li>01 <strong>Submit draft</strong></li><li>02 <strong>Verify each claim</strong></li><li>03 <strong>Approve exact revision</strong></li></ol>
+    <p class="message" role="status" id="message">Connecting to Studionet…</p>
+    <div class="pending" id="pending" hidden><a id="tx-link" target="_blank" rel="noreferrer">Open transaction</a><button id="check" class="button quiet">Check status</button></div>
+    <section class="section v2-workspace" id="workspace" aria-label="Release workspace">
+      <aside class="panel">
+        <h2>Release registry</h2>
+        <form id="lookup"><label for="lookup-id">Open by release ID</label><div class="row"><input id="lookup-id" pattern="[0-9a-f]{24}" placeholder="24-character ID" required><button class="button quiet" type="submit">Open</button></div></form>
+        <div id="releases" class="registry" aria-live="polite"></div>
+        <button id="reload" class="button quiet">Refresh latest</button>
+        <hr>
+        <form id="new-release">
+          <h3>Create a release</h3>
+          <label for="slug">Release key</label><input id="slug" minlength="3" maxlength="40" pattern="[a-z0-9][a-z0-9\-]{2,39}" placeholder="my-cpython-launch" required>
+          <label for="version">Upstream version</label><select id="version" required></select>
+          <label for="reviewer">Reviewer address (optional)</label><input id="reviewer" pattern="0x[0-9a-fA-F]{40}" placeholder="Defaults to your address">
+          <p class="small">New projects and revision text are public. Writes require Studionet test GEN.</p>
+          <button class="button primary" type="submit">Create release</button>
+        </form>
+      </aside>
+      <div>
+        <article class="panel" id="review" aria-live="polite"><h2>Release details</h2><p>Select a release to inspect its revision, citations and approval status.</p></article>
+        <form class="panel section" id="revision" hidden>
+          <h3>Submit a revision</h3>
+          <p class="small">Two to six single-line claims. Editing starts a new revision; prior sign-offs do not carry over.</p>
+          <div id="rows"></div>
+          <div class="actions"><button class="button quiet" id="add" type="button">Add claim</button><button class="button primary" type="submit">Submit exact draft</button></div>
+        </form>
       </div>
     </section>
-    <section class="section review-grid" id="review" aria-label="New review and registry">
-      <form class="panel" id="claim-form">
-        <h2>New review</h2>
-        <label for="topic">Release topic</label>
-        <select id="topic" required><option value="free-threading">Free-threaded CPython 3.13</option><option value="jit">Experimental JIT</option></select>
-        <label for="claim">Announcement claim</label>
-        <input id="claim" required minlength="12" maxlength="520" placeholder="Write one statement to check">
-        <p class="small">Claims are public and writes use Studionet test GEN.</p>
-        <button type="submit" class="button primary" data-write>Review claim</button>
-      </form>
-      <div class="panel">
-        <h2>Recent on-chain reviews</h2>
-        <button class="button quiet" id="refresh">Load finalized reviews</button>
-        <div id="registry" class="registry"></div>
-      </div>
-    </section>
+    <section id="sources" class="section" aria-labelledby="sources-heading"><h2 id="sources-heading">Source registry</h2><p class="small">Approved upstream commits and expected SHA-256 hashes. The contract checks the retrieved bytes before any assessment.</p><div id="source-registry" class="source-registry"></div></section>
   </main>
-  <footer class="frame footer"><span>ReleaseLens · CPython 3.13</span><a href="https://docs.python.org/3.13/whatsnew/3.13.html" target="_blank" rel="noreferrer">Official release notes</a></footer>
+  <footer class="frame footer"><span>ReleaseLens · Versioned editorial approvals</span><a href="./legacy.html">Archive: V1 review tool</a></footer>
 </body>
 </html>

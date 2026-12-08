@@ -1,0 +1,179 @@
+{
+  "chain_id": 61999,
+  "address": "0xF5c0DB561De0b60C2DaAfD60Ccd7F7fEb45F77E3",
+  "release": {
+    "current": 2,
+    "id": "4c6bcb6db0553b4afa3521f9",
+    "maintainer": "0x75059a9033f06dc58756e932f04b9e59ffba4926",
+    "reviewer": "0x75059a9033f06dc58756e932f04b9e59ffba4926",
+    "slug": "cpython-314-launch",
+    "version": "3.14.0"
+  },
+  "revisions": [
+    {
+      "approval": null,
+      "claims": [
+        {
+          "section": "template-strings",
+          "text": "CPython 3.14 t-strings return a plain str, just like f-strings."
+        },
+        {
+          "section": "multiple-interpreters",
+          "text": "CPython 3.14 provides the concurrent.interpreters module."
+        }
+      ],
+      "digest": "36286ec32a78424222d1370a0c232d7186b78c6247f29209a3c00a15eab2f4f6",
+      "findings": [
+        {
+          "claim_index": 0,
+          "digest": "d0816e0c3b97148cb4960dcc648f3867321c19df91dc8bba1998efb057e83dea",
+          "excerpt": "Template strings\n----------------\n\n.. versionadded:: 3.14\n\nTemplate strings are a mechanism for custom string processing.\nThey have the full flexibility of Python's :ref:`f-strings`,\nbut return a :class:`Template` instance that gives access\nto the static and interpolated (in curly brackets) parts of a string\n*before* they are combined.\n\nTo write a t-string, use a ``'t'`` prefix instead of an ``'f'``, like so:\n\n.. code-block:: pycon\n\n   >>> pi = 3.14\n   >>> t't-strings are new in Python {pi!s}!'\n   Template(\n      strings=('t-strings are new in Python ', '!'),\n      interpolations=(Interpolation(3.14, 'pi', 's', ''),)\n   )",
+          "excerpt_sha256": "28061e71c2a9064be37e613b47ad59efb8278f25e5b261999432e77a4081e0ef",
+          "policy": "releaselens/release-gate/2",
+          "quote": "They have the full flexibility of Python's :ref:`f-strings`, but return a :class:`Template` instance that gives access to the static and interpolated (in curly brackets) parts of a string *before* they are combined.",
+          "revision_digest": "36286ec32a78424222d1370a0c232d7186b78c6247f29209a3c00a15eab2f4f6",
+          "source": {
+            "commit": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+            "document_sha256": "af223c1cc431adc829e7818ee49d6582ae8c47ab3abdac2f1f4551188993fa89",
+            "end_line": 39,
+            "raw_url": "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/library/string.templatelib.rst",
+            "section": "template-strings",
+            "source_url": "https://github.com/python/cpython/blob/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/library/string.templatelib.rst#L19-L39",
+            "start_line": 19,
+            "title": "Template string literals",
+            "version": "3.14.0"
+          },
+          "verdict": "CONTRADICTED"
+        },
+        null
+      ],
+      "number": 1,
+      "status": "CHANGES_REQUESTED"
+    },
+    {
+      "approval": {
+        "digest": "7ebe17b5f7949989ff0ad5bcb10da8dd0239674b91caf8cd21a10513f76b74e3",
+        "finding_digests": [
+          "eebbbb4588c5322b08e62cdf069dc76b515538ab88e02a1f6f6e5d5f8a84f06a",
+          "bd0552c059b6b3090875f1e4b318ddd83019b6ed3ede925503f68acbe510230e"
+        ],
+        "reviewer": "0x75059a9033f06dc58756e932f04b9e59ffba4926",
+        "revision_digest": "fc1fd38ed21678743fb31b3c5d8fcd2155145dea2b97dc0330a53c607f8cdca9"
+      },
+      "claims": [
+        {
+          "section": "template-strings",
+          "text": "CPython 3.14 t-strings return Template instances rather than plain strings."
+        },
+        {
+          "section": "multiple-interpreters",
+          "text": "CPython 3.14 provides the concurrent.interpreters module."
+        }
+      ],
+      "digest": "fc1fd38ed21678743fb31b3c5d8fcd2155145dea2b97dc0330a53c607f8cdca9",
+      "findings": [
+        {
+          "claim_index": 0,
+          "digest": "eebbbb4588c5322b08e62cdf069dc76b515538ab88e02a1f6f6e5d5f8a84f06a",
+          "excerpt": "Template strings\n----------------\n\n.. versionadded:: 3.14\n\nTemplate strings are a mechanism for custom string processing.\nThey have the full flexibility of Python's :ref:`f-strings`,\nbut return a :class:`Template` instance that gives access\nto the static and interpolated (in curly brackets) parts of a string\n*before* they are combined.\n\nTo write a t-string, use a ``'t'`` prefix instead of an ``'f'``, like so:\n\n.. code-block:: pycon\n\n   >>> pi = 3.14\n   >>> t't-strings are new in Python {pi!s}!'\n   Template(\n      strings=('t-strings are new in Python ', '!'),\n      interpolations=(Interpolation(3.14, 'pi', 's', ''),)\n   )",
+          "excerpt_sha256": "28061e71c2a9064be37e613b47ad59efb8278f25e5b261999432e77a4081e0ef",
+          "policy": "releaselens/release-gate/2",
+          "quote": ".. versionadded:: 3.14 Template strings are a mechanism for custom string processing. They have the full flexibility of Python's :ref:`f-strings`, but return a :class:`Template` instance that gives access to the static and interpolated (in curly brackets) parts of a string *before* they are combined.",
+          "revision_digest": "fc1fd38ed21678743fb31b3c5d8fcd2155145dea2b97dc0330a53c607f8cdca9",
+          "source": {
+            "commit": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+            "document_sha256": "af223c1cc431adc829e7818ee49d6582ae8c47ab3abdac2f1f4551188993fa89",
+            "end_line": 39,
+            "raw_url": "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/library/string.templatelib.rst",
+            "section": "template-strings",
+            "source_url": "https://github.com/python/cpython/blob/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/library/string.templatelib.rst#L19-L39",
+            "start_line": 19,
+            "title": "Template string literals",
+            "version": "3.14.0"
+          },
+          "verdict": "SUPPORTED"
+        },
+        {
+          "claim_index": 1,
+          "digest": "bd0552c059b6b3090875f1e4b318ddd83019b6ed3ede925503f68acbe510230e",
+          "excerpt": ":mod:`!concurrent.interpreters` --- Multiple interpreters in the same process\n=============================================================================\n\n.. module:: concurrent.interpreters\n   :synopsis: Multiple interpreters in the same process\n\n.. moduleauthor:: Eric Snow <ericsnowcurrently@gmail.com>\n.. sectionauthor:: Eric Snow <ericsnowcurrently@gmail.com>\n\n.. versionadded:: 3.14\n\n**Source code:** :source:`Lib/concurrent/interpreters`\n\n--------------\n\nThe :mod:`!concurrent.interpreters` module constructs higher-level\ninterfaces on top of the lower level :mod:`!_interpreters` module.\n\nThe module is primarily meant to provide a basic API for managing\ninterpreters (AKA \"subinterpreters\") and running things in them.\nRunning mostly involves switching to an interpreter (in the current\nthread) and calling a function in that execution context.\n\nFor concurrency, interpreters themselves (and this module) don't\nprovide much more than isolation, which on its own isn't useful.\nActual concurrency is available separately through\n:mod:`threads <threading>`  See `below <interp-concurrency_>`_",
+          "excerpt_sha256": "4bfd3d451f1861525fd406acbd3ae4c71ce9467372cf9117f5e902b5681da42f",
+          "policy": "releaselens/release-gate/2",
+          "quote": ":mod:`!concurrent.interpreters` --- Multiple interpreters in the same process ============================================================================= .. module:: concurrent.interpreters :synopsis: Multiple interpreters in the same process .. moduleauthor:: Eric Snow <ericsnowcurrently@gmail.com> .. sectionauthor:: Eric Snow <ericsnowcurrently@gmail.com> .. versionadded:: 3.14",
+          "revision_digest": "fc1fd38ed21678743fb31b3c5d8fcd2155145dea2b97dc0330a53c607f8cdca9",
+          "source": {
+            "commit": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+            "document_sha256": "82cf67b65c1fc18b7f337aa3588dbf5cc7062acc4a57ccfec87b4b92e86efef2",
+            "end_line": 27,
+            "raw_url": "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/library/concurrent.interpreters.rst",
+            "section": "multiple-interpreters",
+            "source_url": "https://github.com/python/cpython/blob/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/library/concurrent.interpreters.rst#L1-L27",
+            "start_line": 1,
+            "title": "Multiple interpreters",
+            "version": "3.14.0"
+          },
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "number": 2,
+      "status": "APPROVED"
+    }
+  ],
+  "transactions": {
+    "deploy": {
+      "hash": "0x9aaaf366422424056d256e85f5fbd5dfbc88861d19c31cb3407fc55dbde4dbe1",
+      "status": "FINALIZED",
+      "success": true,
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    "create_release": {
+      "hash": "0x44f1722d4c6d38943e9f56ce9eff3d93665fc161de487ffadad915b1e1ee3b4e",
+      "status": "FINALIZED",
+      "success": true,
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    "draft_1": {
+      "hash": "0x079d00c92fc86335e88640fa7abb689f80d9e581f4f61a9fe9f79b07f30e7dd8",
+      "status": "FINALIZED",
+      "success": true,
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    "contradicted": {
+      "hash": "0xef121d9c6da3bede6559886781a6cf59abfc4b5dd4aa211827e6346f250c0ae2",
+      "status": "FINALIZED",
+      "success": true,
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    "draft_2": {
+      "hash": "0xe67ce5ec7b023e77d12fe4a137d85df8b8778d668a9e6a4e0312a18f47714001",
+      "status": "FINALIZED",
+      "success": true,
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    "supported_template": {
+      "hash": "0x6d89a1bed77283cfeeff37874f26be64e8e2a64e2ee58e0c941bc34cef9a6f03",
+      "status": "FINALIZED",
+      "success": true,
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    "invalid_model_output": {
+      "hash": "0x9bc67224a13792d770f9fbbe45bba0eae8bf0b63a3d89a2d6852ca63917029af",
+      "status": "FINALIZED",
+      "success": false,
+      "execution": "FINISHED_WITH_ERROR"
+    },
+    "supported_interpreters_retry": {
+      "hash": "0x013cd3673badd264b4010171a7afead4f5f6494b2324cb44e355d4935a871abb",
+      "status": "FINALIZED",
+      "success": true,
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    "approval": {
+      "hash": "0xbcb538e925866940249ecbe3bb189a281413e92c9f4a9de23f13e2f1e8415b71",
+      "status": "FINALIZED",
+      "success": true,
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  },
+  "source_sha256": "548c271cdca5570c0fbbf079c0888a7536c0f8c2606e36173097f1c4f8a54034"
+}
